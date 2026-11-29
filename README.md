@@ -1,598 +1,256 @@
-![Alt text](screenshots/image.png)
+# MediMart
 
+MediMart is a MERN application for online pharmacy shopping and related
+healthcare workflows. Patients can browse medicines, manage a cart, place and
+review orders, and communicate with pharmacists. Pharmacists can manage
+medicine stock and sales, respond to patients, and submit registration details.
+Administrators can manage users, medicines, pharmacist applications, and sales
+reports.
 
-MediMart is an online pharamcy linked to MediMart's online clinic. This MERN stack project aims to eradicate the challenges associated with physical hospital visits by providing a complete digital healthcare solution.
+## Project status
 
-# Motivation
+The repository contains a React frontend and an Express/MongoDB backend. The
+frontend production build currently completes. Some application areas still
+have lint warnings.
 
-This project serves as a learning opportunity to collaborate effectively within a team setting, specifically focusing on the development of a MERN Stack project. The primary objectives include gaining practical experience in meeting both Functional and Non-Functional Requirements, navigating diverse APIs, and cultivating a consistent coding style.
-# Build Status
-- The system currently does not allow the user to top up their wallet balance. However in the future we intend to add this feature.
-- The system does not verify the user's email upon registeration.
-- The system does not provide real life tracking of orders.
-- The system does not have an interface for people in charge of delivery.
-- For reporting bugs or offering contributions or enhancements please check our Contributions section below.  
+Known limitations documented by the project include:
 
-# Screenshots
-- Landing Page
-![Alt text](./screenshots/Landing_Page.png) 
-- Login Page
-![Alt text](./screenshots/Login.png)
-- Patient home page
-![Alt text](./screenshots/Patient_Home.png) 
-- Buy medicines
-![Alt text](./screenshots/View_Meds.png) 
-- View cart
-![Alt text](./screenshots/Cart.png)  
-- View orders' status
-![Alt text](./screenshots/Orders.png) 
-- chat with pharmacists
-![Alt text](./screenshots/Chat_withPharma.png)
-- Pharmacist's home page 
-![Alt text](./screenshots/Pharma_Home.png) 
-- Pharmacist manage medicine stock
-![Alt text](./screenshots/Stock_Manage.png) 
-- Pharmacist add medicine
-![Alt text](./screenshots/Add_Med.png) 
-- Pharmacist view and archive medicines
-![Alt text](./screenshots/View_MedsControl.png) 
-- Pharmacist get a sales report
-![Alt text](./screenshots/Sales_Report.png)
-- chat with a patient
-![Alt text](./screenshots/Chat_withPatient.png)
-- Admin Home Page 
-![Alt text](./screenshots/Admin_Home.png) 
-- Admin view Users' Info
-![Alt text](./screenshots/View_UserInfo.png)
-- Admin add new system admin
-![Alt text](./screenshots/Add_Admin.png) 
-- Admin accept/reject pharmacists' requests to join platform
-![Alt text](./screenshots/View_PharmaReqs.png) 
-- Admin get a pharmacy sales report
-![Alt text](./screenshots/Sales_Rep.png)
+- Users cannot top up their wallet balance.
+- Email addresses are not verified during registration.
+- Orders do not have live delivery tracking.
+- There is no dedicated delivery staff interface.
 
+## Features
 
+### Guest
 
- 
+- Register as a patient.
+- Submit a pharmacist registration request with supporting documents.
 
-# Code Style
-### Code Formatting
-- Use 4-space indentation.
-- Line length should not exceed 80 characters.
-- End statements with semicolons.
+### Patient
 
-### Naming Conventions
-- Variables: camelCase
-- Functions: snake_case
+- Browse, search, and filter medicines.
+- Add medicines to a cart and update or remove cart items.
+- Place orders using credit card, cash on delivery, or wallet balance.
+- View orders and cancel eligible orders.
+- Manage delivery addresses.
+- Save and use prescription information.
+- Chat with pharmacists.
+- Reset a forgotten password using an emailed OTP.
 
-### Code Organization
-- Group related files into directories (e.g., /src, /tests).
+### Pharmacist
 
-### Comments and Documentation
-- Use comments to explain complex logic or non-obvious code parts.
+- Add medicines and update medicine information, price, and status.
+- Review stock and sales information.
+- Chat with patients and clinic doctors.
+- Reset a forgotten password using an emailed OTP.
 
-### Version Control Practices
-- Use concise and descriptive commit messages following the conventional commits specification.
+### Administrator
 
-# Tech/Frameworks used 
-### This project was fully implemented using MERN Stack.
-##### MERN Stack is a popular and robust combination of technologies used for building web applications. The acronym MERN stands for MongoDB, Express.js, React, and Node.js, which are the four core technologies that make up this stack. 
-#### Backend
-- Node.js: A JavaScript runtime for server-side development.
-- Express.js: A web application framework for Node.js.
-- MongoDB: A NoSQL database for storing application data.
-- Socket.IO: A JavaScript library for enabling real-time, bidirectional communication between web clients and servers.
-#### Frontend
-- React.js: A JavaScript library for building user interfaces.
-- Axios: A promise-based HTTP client for making HTTP requests.
-#### Development & Testing
-- Postman : For testing API endpoints during development.
+- View users and remove patient, pharmacist, or administrator accounts.
+- Review and accept or reject pharmacist registration requests.
+- View medicines and change their availability status.
+- Create administrator accounts.
+- View sales reports and statistics.
+- Reset a forgotten password using an emailed OTP.
 
+## Technology
 
-# Features
+- **Frontend:** React 18, React Router, Chakra UI, Axios, and related UI
+  libraries.
+- **Backend:** Node.js, Express, Mongoose, MongoDB, and Socket.IO.
+- **Payments:** Stripe integration for credit card checkout.
+- **Authentication:** JWT stored in an HTTP-only cookie.
 
+## Requirements
 
+- Node.js and npm.
+- A MongoDB database and connection string.
+- Email credentials/configuration for OTP email flows.
+- Stripe configuration for credit card payments.
 
-### The system serves different roles of users:
+## Setup
 
-1. Guest:
+Clone the repository and open two terminals in the project directory.
 
- As a Guest, I could:  
+### Backend
 
-- Register as a patient.  
-- Submit a request to register as a pharmacist .
-
-2. Patient:
-
-As a Patient, I could: 
-- Add prescription medicines based on a recent prescription.
-- Add/Update/Delete items to my cart.
-- Choose to pay for an order using wallet,credit card,or cash on delivery.
-- View my current and past orders.
-- Cancel an order.
-- Chat with a pharmacist.
-- add a new delivery address.
-- Reset a forgotten password through OTP sent to email.
-
-
-3. Pharmacist
-As a Pharmacist, I could: 
-
-- View available quantity and sales of each medicine.
-- Add a medicine with details.
-- Edit medicine details and price.
-- Archive/unarchive medicines. 
-- Chat with a doctor from clinic.
-- Reset a forgotten password through OTP sent to email.
-
-4. Admin:
-As a Doctor, I could:
-- View total sales report.
-- View available medicine.
-- Archive/unarchive medicines.
-- Add another administrator with specific credentials.
-- Remove a pharmacist/patient/admin from the system.
-- View and accept or reject a pharmacist's request to join the platform.
-- Add/update/delete health packages.
-- Reset a forgotten password through OTP sent to email.
-
-
-
-
-
- 
-
-
-
-# Code Example
-Patient order cancellation function:
-![Alt text](screenshots/image-1.png)
-Cart delete item function:
-![Alt text](screenshots/image-2.png)
-Admin get all users on the platform function:
-![Alt text](screenshots/image-3.png)
-
-# Installation
-1.Clone Repository to your device `https://github.com/advanced-computer-lab-2023/Pill-Stack-Pharmacy.git`  
-  
-
-  
-2.Open 2 terminals  
-  
-3. In the first terminal, install and start the backend from the project root:  
 ```sh
 cd backend
 npm install
+```
+
+Create or update `backend/.env` with the configuration used by the backend.
+At minimum, set `MongoURI` to the MongoDB connection string. Set `PORT` if the
+backend should listen on a port other than `8001`. Email and Stripe-related
+settings are needed for the corresponding features.
+
+Start the backend from the `backend` directory:
+
+```sh
 npm start
 ```
-The backend reads its MongoDB connection settings from `backend/.env`.
-    
-4. In the second terminal, install and start the frontend from the project root:  
+
+The start script runs `backend/App.js`. The server connects to MongoDB before
+it begins listening. The default backend URL is `http://localhost:8001`.
+
+### Frontend
+
+In the second terminal, from the project directory:
+
 ```sh
 cd frontend
 npm install
 npm start
 ```
-    
-Your default browser should automatically open on the web application's address.
 
+Create React App uses port `3000` by default. During development, the frontend
+connects to `http://localhost:8001`. In production, its configured API URL is
+`https://manasmedimart.onrender.com`.
 
-# API Refrences
-Our APIs are divided into 6 APIs:
-### Authentication Router
-#### Route : (/)
-#### Authenticate a user
-- #### Route: /login
-- #### Request type: post
-- #### Request Body: `{username: 'Mariam', password: 'Ma12345'}`
-### Handles secure registration of patients 
-- #### Route: /Patientregister
-- #### Request type: post
-- #### Request Body: `{username:'Rawan', name:'RawanM',email:'Rou@gmail.com',password:'mdmd123',dob: '1990-01-01',gender: 'female',mobile:'0122354554',EmergencyContact_Name:'rouu',EmergencyContact_MobileNumber:'01233334455',EmergencyContact_Relation:'Mother'}`
-### Create a new admin user
-- #### Route: /administration
-- #### Request type: post
-- #### Request Body: `{Username: 'Rou', password:'Mssaie1234', email:'rou@gmail.com'}`
-### Change user password
-- #### Route: /changePassword
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{oldPassword:'Mskaoe12', newPassword:'Maadjei1289', Username:'Rou'}`
-### send OTP for user verification
-- #### Route: /sendOTP
-- #### Request type: post
-- #### Request Body: `{email:'Rou@gmail.com'}`
-### Reset user password with OTP verification
-- #### Route: /resetPassword
-- #### Request type: post
-- #### Request Body: `{otp: '78548',email:'rou@gmail.com',newPassword:'Mass1254'}`
-### Reset user password without OTP verification
-- #### Route: /resetPass
-- #### Request type: post
-- #### Request Body: `{email:'rou@gmail.com',newPassword:'Mass1254'}`
-### Verify the validity of the OTP
-- #### Route: /checkOTP
-- #### Request type: post
-- #### Request Body: `{email:'rou@gmail.com', otp:'12458'}`
-### Register a pharmaceutical professional
-- #### Route: /doc_register
-- #### Request type: post
-- #### Request Body: `{username:'Rawan', name:'RawanM',email:'Rou@gmail.com',password:'mdmd123',dob: '1990-01-01',hourly_rate: 50, affiliation:'Pharmacy Affiliation',educational_background: "Pharmacy Education Background",IDDocument:'file content here',pharmacyDegreeDocument: 'file content here',workingLicenseDocument: 'file content here'}`   
+To create a production build:
 
-### Admin Router
-#### Route : (/admin)
-#### Retrieves all pharmacist registration applications
-- #### Route: /applications
-- #### Request type: get
-#### Displays details of a specific pharmacist registration application
-- #### Route: /applications/view/:id
-- #### Request type: get
-- #### Request header: `{id: 'mongoose.type.objectId()'}`
-#### Renders the page to view patient details
-- #### Route: /PatientDetails
-- #### Request type: get
-#### Retrieves patient details based on the provided username or all patients
-- #### Route: /PatientDetailsResults
-- #### Request type: get
-- #### Request query: `{username: 'rouu'}`
-#### Renders the page to view pharmacist details
-- #### Route: /PharmacistDetails
-- #### Request type: get
-#### Retrieves details of a specific pharmacist
-- #### Route: /PharmacistDetailsResults
-- #### Request type: get
-- #### Request query: `{username: 'rouu'}`
-#### Returns a list of all users with their respective roles
-- #### Route: /allUsers
-- #### Request type: get
-#### Retrieves full information about a specific admin
-- #### Route: /myInfo/:username
-- #### Request type: get
-- #### Request Header: `{username: 'rouu'}`
-#### Accepts a pharmacist registration request
-- #### Route: /applications/accept-registeration/:id
-- #### Request type: post
-- #### Request Header: `{id: 'mongoose.type.objectId()'}`
-#### Rejects a pharmacist registration request
-- #### Route: /applications/reject-registeration/:id
-- #### Request type: post
-- #### Request Header: `{id: 'mongoose.type.objectId()'}`
-#### Retrieves the names of all medicines
-- #### Route: /MedNames
-- #### Request type: get
-#### Removes a user (admin, patient, pharmacist) from the system
-- #### Route: /removeUser
-- #### Request type: post
-- #### Request Body: `{id:'mongoose.type.objectId()', role:'patient'}`
-#### Retrieves a list of available medicines
-- #### Route: /availableMedicines
-- #### Request type: get
+```sh
+cd frontend
+npm run build
+```
 
-#### Retrieves a list of available medicines of quantity greater than zero
-- #### Route: /availableMedicinesPH
-- #### Request type: get
-#### Filters medicines based on medicinal use
-- #### Route: /filter-medicines
-- #### Request type: get
-- #### Request query: `{medicinalUse:'aaa'}`
-#### Renders the page to search for a specific medicine
-- #### Route: /searchMedicine
-- #### Request type: get
+## API overview
 
-#### Searches for a specific medicine by name
-- #### Route: /searchMedicine
-- #### Request type: post
-- #### Request Body: `{name:'panadol'}`
-### Cart Router 
-#### Route : (/cart)
-#### Retrieves the items in the user's cart
-- #### Route: /cart
-- #### Request type: get
-- #### Middleware: userVerification
-#### Adds an item to the user's cart
-- #### Route: /cart
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{productId: 'mongoose.type.objectId()', quantity: '1'}`
-#### Updates the quantity of an item in the user's cart
-- #### Route: /update
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{productId: 'mongoose.type.objectId()', quantity: '1'}`
+The backend mounts these routers:
 
+| Prefix | Purpose |
+| --- | --- |
+| `/` | Authentication, registration, password reset, and session endpoints |
+| `/admin` | User, medicine, pharmacist application, and reporting administration |
+| `/patient` | Patient profile, addresses, orders, prescriptions, medicine search, and chat |
+| `/pharmacist` | Medicine management, pharmacist profile, and chat |
+| `/cart` | Authenticated cart operations |
+| `/order` | Orders, checkout, cancellation, and sales reports |
 
-#### Updates the quantity of an item in the user's cart
-- #### Route: /:itemId
-- #### Request type: delete
-- #### Middleware: userVerification
-- #### Request Header: `{itemId: 'mongoose.type.objectId()'}`
-### Order Router
-#### Route : (/order)
-#### Retrieves the most recent order for the authenticated user
-- #### Route: /recent
-- #### Request type: get
-- #### Middleware: userVerification
-#### Initiates the checkout process using credit card payment
-- #### Route: /orderCredit
-- #### Request type: post
-- #### Middleware: userVerification
+Protected endpoints use the `userVerification` middleware and require the
+session cookie. The route list below reflects the Express routers currently in
+`backend/src/Routers`.
 
-#### Confirms the credit card payment
-- #### Route: /orderCredit/confirm
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{address: 'cairo', intentId: 'mongoose.type.objectId()'}`
+### Authentication (`/`)
 
-#### Checkout process using cash on delivery
-- #### Route: /orderCash
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{address: 'cairo'}`
-#### Checkout process using the user's wallet balance
-- #### Route: /orderWallet
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{address: 'cairo'}`
-#### Cancels an order and handles necessary actions
-- #### Route: /cancel-order
-- #### Request type: post
-- #### Middleware: userVerification
-- #### Request Body: `{orderId: 'mongoose.type.objectId()'}`
-#### Generates a report of a specific medicine sales of each month
-- #### Route: /sales
-- #### Request type: post
-- #### Request Body: `{med: 'panadol',month:'January'}`
-#### Retrieves overall statistics for sales in a specified month
-- #### Route: /salesStats
-- #### Request type: post
-- #### Request Body: `{month:'January'}`
-#### daily revenue
-- #### Route: /salesDaily
-- #### Request type: post
-- #### Request Body: `{month:'January'}`
-#### Retrieves all orders for a specified month
-- #### Route: /salesOrder
-- #### Request type: post
-- #### Request Body: `{month:'January'}`
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/current-user` | Get the current user |
+| POST | `/login` | Sign in |
+| POST | `/register` | Register a patient |
+| POST | `/admin` | Create an administrator |
+| POST | `/logout` | Sign out; authenticated |
+| POST | `/change-password` | Change password; authenticated |
+| POST | `/send-otp` | Send password reset OTP |
+| POST | `/reset-password` | Reset password using OTP |
+| POST | `/reset-pass` | Reset password directly |
+| POST | `/check-otp` | Check OTP validity |
+| POST | `/pharma-register` | Submit pharmacist registration and documents |
 
-#### Gets the number of orders for cash,credit,wallet, and cancelled orders
-- #### Route: /salesExtraStat
-- #### Request type: post
-- #### Request Body: `{month:'January'}`
+`/pharma-register` accepts multipart form data with `IDDocument`,
+`pharmacyDegreeDocument`, and `workingLicenseDocument` file fields.
 
-### Patient Router
-#### Route : (/patient)
+### Admin (`/admin`)
 
-#### Retrieves the delivery addresses of the user
-- #### Route: /Address
-- #### Request type: get
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/applications` | List pharmacist applications |
+| GET | `/applications/view/:id` | View an application |
+| POST | `/applications/accept-registeration/:id` | Accept an application |
+| POST | `/applications/reject-registeration/:id` | Reject an application |
+| GET | `/allUsers` | List users |
+| GET | `/myInfo/:username` | Get administrator information |
+| POST | `/removeUser` | Remove a user |
+| GET | `/MedNames` | List medicine names |
+| GET | `/availableMedicines` | List medicines |
+| GET | `/availableMedicinesPH` | List available medicines with stock |
+| GET | `/filter-medicines` | Filter medicines by medicinal use |
+| GET, POST | `/searchMedicine` | Render search page or search medicines |
+| GET | `/PatientDetails` | Render patient details page |
+| GET | `/PatientDetailsResults` | Get patient details results |
+| GET | `/PharmacistDetails` | Render pharmacist details page |
+| GET | `/PharmacistDetailsResults` | Get pharmacist details results |
 
-#### Retrieves details of orders made by the user
-- #### Route: /orderDetails
-- #### Request type: get
+### Patient (`/patient`)
 
-#### Retrieves full information about a user
-- #### Route: /myInfo/:username
-- #### Request type: get
-- #### Request header: `{username: 'Mariam'}`
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/Patientregister` | Register a patient |
+| GET | `/Address` | Get delivery addresses; authenticated |
+| GET | `/orderDetails` | Get order details; authenticated |
+| GET | `/myInfo/:username` | Get user information |
+| GET | `/filter-medicines` | Filter medicines |
+| POST | `/searchMedicine` | Search medicines |
+| POST | `/addDeliveryAddress/:username` | Add an address for a username |
+| POST | `/addDeliveryAddress` | Add an address; authenticated |
+| GET | `/getDoctorUsername/:username` | Get pharmacist usernames |
+| POST | `/Chat/:username/:doctorUsername` | Join or create a patient chat |
+| POST | `/sendMessage/:patientUsername/:selectedDoctor` | Send a chat message |
+| POST | `/medicine/details` | Get medicine and related product details |
+| POST | `/PrescribedMedicene` | Get prescription medicine information; authenticated |
+| POST | `/Prescriptions` | Save prescription information; authenticated |
 
-#### Filters medicines based on medicinal use
-- #### Route: /filter-medicines
-- #### Request type: get
-- #### Request query: `{medicinalUse: 'Fever'}`
+### Pharmacist (`/pharmacist`)
 
-#### Searches for a medicine by name
-- #### Route: /searchMedicine
-- #### Request type: post
-- #### Request Body: `{name: 'Panadol'}`
+| Method | Path | Purpose |
+| --- | --- | --- |
+| PUT | `/editmedResults` | Update medicine details |
+| PUT | `/changeMedicineStatus/:id` | Change medicine status |
+| POST | `/createMedicine` | Create a medicine; accepts an `image` upload |
+| GET, POST | `/searchMedicine` | Render search page or search medicines |
+| GET | `/filter-medicines` | Filter medicines |
+| GET | `/myInfo/:username` | Get pharmacist information |
+| GET | `/getPatientUsername/:username` | Get patient usernames |
+| POST | `/ChatDoctor/:doctorUsername/:username` | Join or create a patient chat |
+| POST | `/sendMessage/:patientUsername/:doctorUsername` | Send a chat message |
+| GET | `/getDoctorUsername/:username` | Get clinic doctor usernames |
+| POST | `/ChatDoctor2/:doctorUsername/:docClinUsername` | Join or create a clinic chat |
+| POST | `/sendMessage2/:docClinUsername/:doctorUsername` | Send a clinic chat message |
 
-#### Add a new delivery address for the specified user
-- #### Route: /addDeliveryAddress/:username
-- #### Request type: post
-- #### Request Body: `{address: 'cairo'}`
-- #### Request Header: `{username: 'Mariam'}`
+### Cart (`/cart`)
 
-#### Retrieves usernames of pharmacists
-- #### Route: /getDoctorUsername/:username
-- #### Request type: get
+All listed cart endpoints require authentication.
 
-#### Creates or joins a chat room for communication between a patient and pharmacist
-- #### Route: /Chat/:username/:doctorUsername
-- #### Request type: post
-- #### Request header: `{username: 'mariam', doctorUsername:'doctorTesting'}`
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/` | Get cart items |
+| POST | `/` | Add a cart item |
+| POST | `/update` | Update a cart item quantity |
+| DELETE | `/:itemId` | Remove a cart item |
 
-#### Sends a message in the chat room between a patient and pharmacist
-- #### Route: /sendMessage/:patientUsername/:selectedDoctor
-- #### Request type: post
-- #### Request header: `{PatientUsername: 'mariam', selectedDoctor:'doctorTesting'}`
+### Orders (`/order`)
 
-#### Retrieves details of a specific medicine
-- #### Route: /medicine/details
-- #### Request type: post
-- #### Request body: `{medicineID: 'mongoose.type.objectId()'}`
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/` | Get orders; authenticated |
+| GET | `/recent` | Get the latest order; authenticated |
+| GET | `/config` | Get payment configuration; authenticated |
+| POST | `/orderCredit` | Start credit card checkout; authenticated |
+| POST | `/orderCredit/confirm` | Confirm credit card checkout; authenticated |
+| POST | `/orderCash` | Place cash on delivery order; authenticated |
+| POST | `/orderWallet` | Place wallet order; authenticated |
+| POST | `/cancel-order` | Cancel an order; authenticated |
+| POST | `/sales` | Generate medicine sales report |
+| POST | `/salesStats` | Get sales statistics |
+| POST | `/salesDaily` | Get daily revenue |
+| POST | `/salesOrder` | Get orders for sales reporting |
+| POST | `/salesExtraStats` | Get payment and cancellation statistics |
+| POST | `/salesChanges` | Get monthly sales changes |
 
-### Pharmacist Router
-#### Route : (/pharmacist)
+## Contributing
 
-#### Update Medicine's price and details in the database
-- #### Route: /medicine/details
-- #### Request type: put
-- #### Request body: `{medicineName: 'panadol', newPrice:'500',newDetails:'mmmm'}`
+For bug reports or feature requests, contact `medimartacl@gmail.com`. To submit
+code changes, fork the repository, create a focused branch, and open a pull
+request describing the change.
 
-#### Changes the status of a medicine
-- #### Route: /changeMedicineStatus/:id
-- #### Request type: put
-- #### Request header: `{id: 'mongoose.type.objectId()'}`
+## Credits
 
-#### Adds a new medicine to the database
-- #### Route: /createMedicine
-- #### Request type: post
-- #### Request Body: `{name: 'panadol', details:'anti-inflammatory',quantity:'50',price:'50',medicinalUse:'Inflammation',image:'Image'}`
+The original project documentation credits learning resources for Node.js,
+Express, React, React Hooks, JWT authentication, and Stripe.
 
-#### Searches for a medicine by name
-- #### Route: /searchMedicine
-- #### Request type: post
-- #### Request Body: `{name: 'panadol'}`
+## License
 
-#### Filters medicines based on medicinal use.
-- #### Route: /filter-medicines
-- #### Request type: get
-- #### Request query: `{medicinalUse: 'Inflammation'}`
-
-#### Retrieves usernames of patients
-- #### Route: /getPatientUsername/:username
-- #### Request type: get
-- #### Request header: `{username: 'Mariam'}`
-
-#### Creates or joins a chat room for communication between a pharmacist and a patient
-- #### Route: /ChatDoctor/:doctorUsername/:username
-- #### Request type: post
-- #### Request header: `{doctorUsername: 'doctorName',username:'Mariam'}`
-
-####  Sends a message in the chat room between a pharmacist and a patient
-- #### Route: /sendMessage/:patientUsername/:doctorUsername
-- #### Request type: post
-- #### Request header: `{patientUsername:'mariam',doctorUsername: 'doctorName'}`
-- #### Request Body: `{message:'hi'}`
-
-####  Retrieves usernames of doctors
-- #### Route: /getDoctorUsername/:username
-- #### Request type: get
-
-####  Creates or joins a chat room for communication between a pharmacist and a doctor clinic
-- #### Route:/ChatDoctor2/:doctorUsername/:docClinUsername
-- #### Request type: post
-- #### Request header: `{doctorUsername: 'doctorName',docClinUsername:'mariam'}`
-
-####  Sends a message in the chat room between a pharmacist and a doctor clinic
-- #### Route:/sendMessage2/:docClinUsername/:doctorUsername
-- #### Request type: post
-- #### Request header: `{docClinUsername: 'doctorName',doctorUsername:'mariam'}`
-- #### Request Body: `{message: 'hello'}`
-
-# Postman Testing
-Monthly sales statistics regarding wallet, credit, cash, and cancelled orders  
-![Alt text](screenshots/image-4.png) 
-View all medicines listed 
-![Alt text](screenshots/image-5.png) 
-Patient's past orders  
-![Alt text](screenshots/image-6.png)  
-Adding a new delivery address
-![Alt text](screenshots/image-7.png)  
-Patient's delivery addresses
-![Alt text](screenshots/image-8.png) 
-Patient's cart
-![Alt text](screenshots/image-9.png) 
-Adding items to cart
-![Alt text](screenshots/image-10.png)  
-# How to Use
-### As an Patient:
-1. Open `http://localhost:3001/ ` to view the login page in your browser.  
-![Alt text](screenshots/LandingPage.png) 
-2. Register as a patient in order to be able to login into the system. 
-![Alt text](screenshots/registerPatient.png) 
-3. Upon successful registeration, a redirection to the login page will occur. 
-![Alt text](screenshots/loginPage.png) 
-4. Upon successful login, a redirection to the home page will occur
-![Alt text](screenshots/homePage.png)
-5. In order to start shopping, click on `Buy Medicine`
-![Alt text](screenshots/sideBarPatient.png)
-6. To streamline your selection process, you can filter medicines by their category using the drop-down list.
-![Alt text](screenshots/filter.png)
-7. Alternatively, you can quickly find a specific medicine by using the search bar.
-![Alt text](screenshots/searchBar.png)
-8. Browse and select the medicines you want to purchase. If you want to know more about a specific medicine, click on its image. For each chosen medicine, click on `ADD TO CART`.
-![Alt text](screenshots/addToCart.png)
-9. Navigate to your shopping cart by clicking on the small cart icon at the top of the page to review your selections and proceed to checkout
-![Alt text](screenshots/cartIcon.png)
-10. Shopping Cart and CheckOut Page
-![Alt text](screenshots/shoppingCart.png)
-11. Choose your preferred shipping method and apply discount code if you have during the checkout process.
-![Alt text](screenshots/shippingDiscount.png)
-12. After selecting your shipping method, proceed to the payment step by clicking on `Checkout`.
-![Alt text](screenshots/checkout.png)
-13. choose your address and payment method as prompted then click on `Pay` to complete your purchase.
-![Alt text](screenshots/addressPayment.png)
-14. Upon successful payment, you will be redirected to a "Thank You" page where you can view your order details and access tracking information for your order.
-![Alt text](screenshots/Tracking.png)
-15. To view all the orders you've made on your account, navigate back to the home page by clicking the back button and select on `My`in the sidebar then `Orders`. You can view all your orders through this page.
-![Alt text](screenshots/MyOrders.png)
-### As a Pharmacist:
-1. Open `http://localhost:3001/ ` to view the login page in your browser.  
-![Alt text](screenshots/LandingPage.png) 
-2. Register as a pharmacist in order to be able to login into the system. 
-![Alt text](screenshots/pharmacist_registeration.png) 
-3. Upon successful registeration, a redirection to the login page will occur. 
-![Alt text](screenshots/pharma_login.png) 
-4. Upon successful login, a redirection to the home page will occur
-![Alt text](screenshots/docOc.png)
-5. Through Stock Management, pharmacist can manage medicines.
-![Alt text](screenshots/stockManage.png) 
-5. To streamline your selection process, you can filter medicines by their category using the drop-down list.
-![Alt text](screenshots/filterMed.png)
-6. Alternatively, you can quickly find a specific medicine by using the search bar.
-![Alt text](screenshots/searchPharma.png)
-7.Through Sales Report, patient can view monthly statitics regarding medicine sales.
-![Alt text](screenshots/pharma_sales.png) 
-8. To add a new medicine you should fill in the following form
-![Alt text](screenshots/addMed.png)
-9. to see the available medicines
-![Alt text](screenshots/Availablemedicine.png)
-10. As a pharmacist you can chat with a patient
-![Alt text](screenshots/pharmaChat.png)
-
-### As an Admin:
-1. Open `http://localhost:3000/ ` to view the landing page in your browser.  
-![Alt text](screenshots/Landing_Page.png)
-2. Select `Join Now` and redirection to login page occurs
- ![Alt text](screenshots/Login.png) 
-3. Enter your credentials and a redirection the the admin-home page will occur.
- ![Alt text](screenshots/Admin_Home.png) 
- 4. Through `Medicine Control`, the admin can view the medicine on the platform and archive/unarchive any medicine.
-  ![Alt text](screenshots/View_MedsControl.png) 
-5. Through `pharmacist requests`, the admin can view all requests sumbitted and accept or reject.
-![Alt text](screenshots/View_PharmaReqs.png) 
-6.Through `Sales Report`, admin can view monthly statitics regarding medicine sales.
-![Alt text](screenshots/Sales_rep.png) 
-
-7. Through `Users`, the admin can view all users on the system and remove any user or add new Admin.
-![Alt text](screenshots/adminP.png) 
-![Alt text](screenshots/Add_Admin.png)
-# Contribute 
-Thank you for considering contributing to our project! We welcome contributions from everyone.
-## Contribution Guidelines  
-### Issues
-- Reporting Bugs: If you find a bug or issue, please send us an email on `medimartacl@gmail.com` mentioning the issue with a clear description.  
-- Fixing Bugs: Fork the repository, create a new branch, and submit a pull request referencing the issue.
-### Feature Requests
-- Requesting Features: Propose new features by emailing us on `medimartacl@gmail.com` to discuss changes.
-- Implementing Features: Coordinate with developers before implementing new features.  
-
-#### We appreciate your interest and support in making this project better!  
-#### Feel free to modify this template to suit your project's specific guidelines and needs. 
-# Credits
-- [Node.js](https://youtube.com/playlist?list=PLZlA0Gpn_vH_uZs4vJMIhcinABSTUH2bY&si=xl9Ckfm1dduvf3mB) 
-- [Express](https://www.youtube.com/watch?v=fgTGADljAeg)
-- [React](https://youtube.com/playlist?list=PLZlA0Gpn_vH_NT5zPVp18nGe_W9LqBDQK&si=cxXCnx404gvfF9kF)
-- [React Hooks](https://youtube.com/playlist?list=PLZlA0Gpn_vH8EtggFGERCwMY5u5hOjf-h&si=VL42ZHFVRkgV10hr)
-- [JWT Authentication](https://www.freecodecamp.org/news/how-to-secure-your-mern-stack-application/)
-- [Stripe](https://youtu.be/e-whXipfRvg?si=-zWhuRFVhuLKciS9)  
-# License
-- The Stripe is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt)
-
-
-
-
-
- 
-
- 
-
-
-
-
-
-
-
-
-
+The original project documentation identifies the Stripe component as licensed
+under the Apache License 2.0. Refer to the individual dependencies and assets
+for their applicable licenses.
