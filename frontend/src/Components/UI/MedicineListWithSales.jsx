@@ -46,20 +46,10 @@ export function MedicineListwithSales() {
   const back =()=>  navigate(-1);
 
   const updateMedicine = async (updatedMedicine) => {
-    try {
-      // Update the medicine's details and price on your server
-      await axios.put(`${API_BASE_URL}/admin/availableMedicines/${updatedMedicine._id}`, updatedMedicine);
-
-      // Update the medicine in your local state
-      const updatedMedicines = medicines.map((medicine) => (
-        medicine._id === updatedMedicine._id ? updatedMedicine : medicine
-      ));
-      setMedicines(updatedMedicines);
-
-      closeEditModal();
-    } catch (error) {
-      console.error('Error updating medicine:', error);
-    }
+    setMedicines((items) => items.map((medicine) => (
+      medicine._id === updatedMedicine._id ? updatedMedicine : medicine
+    )));
+    closeEditModal();
   };
 
   const filteredMedicines = medicines

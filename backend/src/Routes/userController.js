@@ -297,6 +297,29 @@ const getMedAndRelatedProducts=async(req,res)=>{
     return res.status(401);
   }
 }
+
+const deleteNotification = async (req, res) => {
+  try {
+    const { notification } = req.body;
+    if (typeof notification !== 'string') {
+      return res.status(400).json({ message: 'Notification is required' });
+    }
+
+    const notifications = req.user.Notifications || [];
+    const index = notifications.indexOf(notification);
+    if (index === -1) {
+      return res.status(404).json({ message: 'Notification not found' });
+    }
+
+    notifications.splice(index, 1);
+    req.user.Notifications = notifications;
+    await req.user.save();
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    console.error('Error deleting notification:', error);
+    return res.status(500).json({ message: 'Could not delete notification' });
+  }
+};
 const userPrescription = async (req, res) => {
   try {
     const userid = req.user.id;
@@ -358,5 +381,5 @@ const getPrescribtionMedicene = async (req, res) => {
 };
 
 
-module.exports = {searchMedicinePat, filterMedicinesByMedicinalUse,getAddresses,addDeliveryAddress,addDeliveryAddress2, orderDetails,getFullInfo,
+module.exports = {searchMedicinePat, filterMedicinesByMedicinalUse,getAddresses,addDeliveryAddress,addDeliveryAddress2, deleteNotification, orderDetails,getFullInfo,
   generateRoom,joinChatRoomPatient,getDoctorUsername,sendMessage,getMedAndRelatedProducts,getPrescribtionMedicene,userPrescription};

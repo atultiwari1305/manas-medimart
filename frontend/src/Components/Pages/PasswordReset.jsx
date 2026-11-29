@@ -18,7 +18,7 @@ function OTP() {
 
   const checkOTP = async () => {
     try {
-      const response = await axios.post(`${API_BASE_URL}/checkOTP`, { otp, email });
+      const response = await axios.post(`${API_BASE_URL}/check-otp`, { otp, email });
       console.log(response.data);
       if (response.data.success) {
         setMessage('');
@@ -34,7 +34,11 @@ function OTP() {
 
   const resetPass = async () => {
     try {
-      const response = await axios.post(`${API_BASE_URL}/resetPass`, { newPassword, email });
+      const response = await axios.post(`${API_BASE_URL}/reset-password`, {
+        newPassword,
+        email,
+        otp,
+      });
       console.log(response.data);
       if (response.data.success) {
         setMessage('Password changed successfully.');

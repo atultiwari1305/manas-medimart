@@ -14,9 +14,8 @@ function ForgotPassword() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post(`${API_BASE_URL}/sendOTP`, { email });
-      console.log(response);
-      if (response.data === "password reset otp sent to your email account") {
+      const response = await axios.post(`${API_BASE_URL}/send-otp`, { email });
+      if (response.data === "Password reset OTP sent to your email account") {
         setMessage('OTP sent successfully. Check your email for the OTP.');
         navigate(`/PasswordReset?email=${email}`);
       } else {

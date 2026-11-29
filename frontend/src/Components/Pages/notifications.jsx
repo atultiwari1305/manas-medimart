@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import API_BASE_URL from "../../config";
 import { Badge, Box,IconButton, Popover, PopoverContent, PopoverTrigger, VStack } from '@chakra-ui/react';
 import { BellIcon, CloseIcon ,WarningIcon } from '@chakra-ui/icons'; 
 import { Text,Flex } from '@chakra-ui/react';
@@ -20,7 +21,7 @@ const Notifications = ({ notifications }) => {
       setIsPopoverOpen(false);
     }
     setCurrentNotifications(updatedNotifications);
-    const response = await axios.post('http://localhost:8000/deleteNotif', {notif:notificationD}, {
+    await axios.post(`${API_BASE_URL}/patient/notifications/delete`, {notification: notificationD}, {
         withCredentials: true,
       });
       

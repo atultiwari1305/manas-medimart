@@ -132,7 +132,7 @@ function UserManagement() {
             email: mail,
           };
           const { data } = await axios.post(
-            `${API_BASE_URL}/administration`,
+            `${API_BASE_URL}/admin`,
             body,
             {
               withCredentials: true,

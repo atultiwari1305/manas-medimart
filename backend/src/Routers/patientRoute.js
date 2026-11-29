@@ -7,9 +7,11 @@ const {getDoctors,filterMedicinesByMedicinalUse, searchMedicinePat,
 const { PatientRegister } = require('../Routes/authController');
 const {getAvailableMedicines} = require('../Routes/adminController.js');
 const { userVerification } = require('../Middleware/AuthMiddleware');
+const { deleteNotification } = require('../Routes/userController');
 
 router.post('/Patientregister', PatientRegister);
 router.get('/Address',userVerification,getAddresses)
+router.post('/notifications/delete',userVerification,deleteNotification)
 router.get('/orderDetails',userVerification,orderDetails)
 router.get('/myInfo/:username' , getFullInfo )
 

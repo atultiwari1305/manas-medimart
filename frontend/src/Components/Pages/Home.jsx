@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { useCookies } from "react-cookie";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import { Link } from "react-router-dom";
@@ -45,7 +44,6 @@ axios.defaults.withCredentials = true;
 
 export const Home = () => {
   const navigate = useNavigate();
-  const [cookies, removeCookie] = useCookies([]);
   const [username, setUsername] = useState("");
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [addressName, setAddressName] = useState("");
@@ -66,44 +64,40 @@ export const Home = () => {
 
 
   useEffect(() => {
-    const verifyCookie = async () => {
-      console.log(cookies);
-    if (!cookies.token) {
-      navigate("/login");
-      return;
-    }
+    const verifySession = async () => {
+      try {
+        const { data } = await axios.get(
+          `${API_BASE_URL}/current-user`,
+          { withCredentials: true }
+        );
 
-  try {
-    // ✅ Use GET instead of POST
-    const { data } = await axios.get(`${API_BASE_URL}`, { withCredentials: true });
-    const { status, user, role } = data;
+        if (!data.status) {
+          navigate("/login");
+          return;
+        }
 
-    if (status) {
-      setUsername(user);
-      toast(`Hello ${user}`, { position: "top-right" });
+        setUsername(data.user);
+        toast(`Hello ${data.user}`, { position: "top-right" });
 
-      if (role === "patient") {
-        const res = await axios.get(`${API_BASE_URL}/patient/myInfo/${user}`);
-        setFullUser(res.data);
+        if (data.role === "patient") {
+          const response = await axios.get(
+            `${API_BASE_URL}/patient/myInfo/${data.user}`,
+            { withCredentials: true }
+          );
+          setFullUser(response.data);
+        } else if (data.role === "pharmacist") {
+          navigate("/doctor-home");
+        } else if (data.role === "admin") {
+          navigate("/admin-home");
+        }
+      } catch (error) {
+        console.error("Session verification failed:", error);
+        navigate("/login");
       }
+    };
 
-      if (role === "pharmacist") {
-        navigate("/doctor-home");
-      } else if (role === "admin") {
-        navigate("/admin-home");
-      }
-    } else {
-      removeCookie("token");
-      navigate("/login");
-    }
-  } catch (err) {
-    console.error("Cookie verification failed:", err);
-    removeCookie("token");
-    navigate("/login");
-  }
-};
-    verifyCookie();
-  }, [cookies, navigate, removeCookie]);
+    verifySession();
+  }, [navigate]);
 
 
   const openChangePasswordModal = () => {
@@ -135,9 +129,14 @@ export const Home = () => {
   
   
 
-  const Logout = () => {
-    removeCookie("token");
-    navigate("/");
+  const Logout = async () => {
+    try {
+      await axios.post(`${API_BASE_URL}/logout`, {}, {
+        withCredentials: true,
+      });
+    } finally {
+      navigate("/");
+    }
   };
 
   const openModal = () => {
@@ -214,7 +213,7 @@ export const Home = () => {
     };
   
     try {
-      const response = await axios.post(`${API_BASE_URL}/changePassword`, data, {
+      const response = await axios.post(`${API_BASE_URL}/change-password`, data, {
         withCredentials: true,
       });
   

@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { useCookies } from "react-cookie";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -54,7 +53,6 @@ axios.defaults.withCredentials = true;
 
 function DoctorHome() {
   const navigate = useNavigate();
-  const [cookies, removeCookie] = useCookies([]);
   const [username, setUsername] = useState("");
   const { isOpen, onOpen, onClose } = useDisclosure(); // useDisclosure hook for managing modal state
   const initialRef = useRef(null);
@@ -68,25 +66,25 @@ function DoctorHome() {
   };
 
   useEffect(() => {
-    const verifyCookie = async () => {
-      if (!cookies.token) {
+    const verifySession = async () => {
+      try {
+        const { data } = await axios.get(
+          `${API_BASE_URL}/current-user`,
+          { withCredentials: true }
+        );
+        if (!data.status || data.role !== "pharmacist") {
+          navigate("/login");
+          return;
+        }
+        setUsername(data.user);
+        toast(`Hello ${data.user}`, { position: "top-right" });
+      } catch (error) {
+        console.error("Session verification failed:", error);
         navigate("/login");
       }
-      const { data } = await axios.post(
-        `${API_BASE_URL}`,
-        {},
-        { withCredentials: true }
-      );
-      const { status, user } = data;
-      setUsername(user);
-      return status
-        ? toast(`Hello ${user}`, {
-            position: "top-right",
-          })
-        : (removeCookie("token"), navigate("/"));
     };
-    verifyCookie();
-  }, [cookies, navigate, removeCookie]);
+    verifySession();
+  }, [navigate]);
 
   
   const openChangePasswordModal = () => {
@@ -116,9 +114,14 @@ function DoctorHome() {
   };
   
 
-  const Logout = () => {
-    removeCookie("token");
-    navigate("/");
+  const Logout = async () => {
+    try {
+      await axios.post(`${API_BASE_URL}/logout`, {}, {
+        withCredentials: true,
+      });
+    } finally {
+      navigate("/");
+    }
   };
   const handleChangePass = async () => {
     const oldPassword = document.querySelector('#oldPassword').value;
@@ -139,7 +142,7 @@ function DoctorHome() {
     };
   
     try {
-      const response = await axios.post(`${API_BASE_URL}/changePassword`, data, {
+      const response = await axios.post(`${API_BASE_URL}/change-password`, data, {
         withCredentials: true,
       });
   

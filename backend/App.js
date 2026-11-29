@@ -42,6 +42,7 @@ app.use(cookies());
 const corsOptions = {
   origin: [
     "https://manasmedimart.netlify.app", // ✅ your production frontend
+    "http://localhost:3000",              // Create React App default
     "http://localhost:3001",              // ✅ for local development (optional)
   ],
   methods: ["GET", "POST", "PUT", "DELETE"],
@@ -55,6 +56,7 @@ const io = new Server(server, {
   cors: {
     origin: [
     "https://manasmedimart.netlify.app", // ✅ your production frontend
+    "http://localhost:3000",              // Create React App default
     "http://localhost:3001",              // ✅ for local development (optional)
   ],
     methods: ["GET", "POST"],

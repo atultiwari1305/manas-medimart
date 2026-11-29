@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { useCookies } from "react-cookie";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import { Link } from "react-router-dom";
@@ -47,7 +46,6 @@ axios.defaults.withCredentials = true;
 
 export const AdminHome = () => {
   const navigate = useNavigate();
-  const [cookies, removeCookie] = useCookies([]);
   const [username, setUsername] = useState("");
   const [fullUser, setFullUser] = useState("");
   const { isOpen, onOpen, onClose } = useDisclosure(); 
@@ -63,25 +61,25 @@ export const AdminHome = () => {
 
 
   useEffect(() => {
-    const verifyCookie = async () => {
-      if (!cookies.token) {
+    const verifySession = async () => {
+      try {
+        const { data } = await axios.get(
+          `${API_BASE_URL}/current-user`,
+          { withCredentials: true }
+        );
+        if (!data.status || data.role !== "admin") {
+          navigate("/login");
+          return;
+        }
+        setUsername(data.user);
+        toast(`Hello ${data.user}`, { position: "top-right" });
+      } catch (error) {
+        console.error("Session verification failed:", error);
         navigate("/login");
       }
-      const { data } = await axios.post(
-        `${API_BASE_URL}`,
-        {},
-        { withCredentials: true }
-      );
-      const { status, user } = data;
-      setUsername(user);
-      return status
-        ? toast(`Hello ${user}`, {
-            position: "top-right",
-          })
-        : (removeCookie("token"), navigate("/"));
     };
-    verifyCookie();
-  }, [cookies, navigate, removeCookie]);
+    verifySession();
+  }, [navigate]);
 
 
   const openViewFamilyModal = () => {
@@ -129,7 +127,7 @@ export const AdminHome = () => {
     };
   
     try {
-      const response = await axios.post(`${API_BASE_URL}/changePassword`, data, {
+      const response = await axios.post(`${API_BASE_URL}/change-password`, data, {
         withCredentials: true,
       });
   
@@ -163,9 +161,14 @@ export const AdminHome = () => {
   };
   
 
-  const Logout = () => {
-    removeCookie("token");
-    navigate("/");
+  const Logout = async () => {
+    try {
+      await axios.post(`${API_BASE_URL}/logout`, {}, {
+        withCredentials: true,
+      });
+    } finally {
+      navigate("/");
+    }
   };
 
 

@@ -109,7 +109,7 @@ export const PharmacistRegisterForm = () => {
 
     try {
       const response = await axios.post(
-        `${API_BASE_URL}/doc_register`,
+        `${API_BASE_URL}/pharma-register`,
         payload,
         { headers: { "Content-Type": "multipart/form-data" } }
       );

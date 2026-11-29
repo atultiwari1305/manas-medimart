@@ -21,7 +21,7 @@ const Notifications = ({ notifications }) => {
       setIsPopoverOpen(false);
     }
     setCurrentNotifications(updatedNotifications);
-    const response = await axios.post(`${API_BASE_URL}/deleteNotif`, {notif:notificationD}, {
+    await axios.post(`${API_BASE_URL}/patient/notifications/delete`, {notification: notificationD}, {
         withCredentials: true,
       });
       
