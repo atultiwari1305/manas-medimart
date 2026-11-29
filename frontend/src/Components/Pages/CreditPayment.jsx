@@ -13,6 +13,8 @@ import {
   Text}
   from '@chakra-ui/react';
   import Navigation from "../UI/Navigation";
+  axios.defaults.withCredentials = true;
+
 // Make sure to call loadStripe outside of a component’s render to avoid
 // recreating the Stripe object on every render.
 // This is your test publishable API key.

@@ -10,6 +10,7 @@ import Navigation from "../UI/Navigation";
 import '../UI/innerPages.css';
 import SidebarDR from '../Pages/sideDR';
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 export function MedicineListwithSales() {
   const [medicines, setMedicines] = useState([]);

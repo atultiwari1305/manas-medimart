@@ -40,6 +40,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping,faShop,faBagShopping, faArrowRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 import Shortcut from "../UI/Shortcut";
+axios.defaults.withCredentials = true;
 
 
 export const Home = () => {
@@ -66,27 +67,41 @@ export const Home = () => {
 
   useEffect(() => {
     const verifyCookie = async () => {
-      if (!cookies.token) {
-        navigate("/login");
-      }
-      const { data } = await axios.post(
-        `${API_BASE_URL}/`,
-        {},
-        { withCredentials: true }
-      );
-      const { status, user } = data;
+      console.log(cookies);
+    if (!cookies.token) {
+      navigate("/login");
+      return;
+    }
+
+  try {
+    // ✅ Use GET instead of POST
+    const { data } = await axios.get(`${API_BASE_URL}`, { withCredentials: true });
+    const { status, user, role } = data;
+
+    if (status) {
       setUsername(user);
-      if (status) {
-        toast(`Hello ${user}`, {
-          position: "top-right",
-        });
-        const fullUserData = await axios.get(`${API_BASE_URL}/patient/myInfo/${user}`);
-        setFullUser(fullUserData.data);
-      } else {
-        removeCookie("token");
-        navigate("/"); 
+      toast(`Hello ${user}`, { position: "top-right" });
+
+      if (role === "patient") {
+        const res = await axios.get(`${API_BASE_URL}/patient/myInfo/${user}`);
+        setFullUser(res.data);
       }
-    };
+
+      if (role === "pharmacist") {
+        navigate("/doctor-home");
+      } else if (role === "admin") {
+        navigate("/admin-home");
+      }
+    } else {
+      removeCookie("token");
+      navigate("/login");
+    }
+  } catch (err) {
+    console.error("Cookie verification failed:", err);
+    removeCookie("token");
+    navigate("/login");
+  }
+};
     verifyCookie();
   }, [cookies, navigate, removeCookie]);
 
@@ -241,11 +256,11 @@ export const Home = () => {
         />
         <div style={{ position: 'fixed', top: '0', left: '0', right: '0', zIndex: '1000'}}>
         <WithSubnavigation
-         username={username}
-         name={fullUser.Name}
-         openChangePasswordModal={openChangePasswordModal}
+          username={username}
+          name={fullUser.Name}
+          openChangePasswordModal={openChangePasswordModal}
           onLogout={Logout}
-          notifications={fullUser.Notifications}
+          notifications={fullUser.Notifications || []}
         />
         </div>
         {/* <Flex bg={'#4bbbf3'} p={5} boxShadow='2xl' mb={10}>

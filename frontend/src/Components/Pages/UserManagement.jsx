@@ -53,6 +53,7 @@ import '../UI/innerPages.css';
 import SidebarAdmin from '../Pages/sideAdmin';
 
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 
 function UserManagement() {

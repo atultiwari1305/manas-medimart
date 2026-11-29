@@ -4,6 +4,7 @@ import axios from "axios";
 import MedicinalUseFilter from '../UI/MedicinalUseFilter';
 import { AreaChart, Area, Tooltip, ResponsiveContainer,XAxis,YAxis } from "recharts";
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 function Analytic({currentMonth}) {
   const [selectedMedicine, setSelectedMedicine] = useState('Panadol');

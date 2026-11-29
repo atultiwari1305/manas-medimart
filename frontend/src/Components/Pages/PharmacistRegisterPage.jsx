@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Axios from "axios";
+import axios from "axios";
 import {
   Box,
   Button,
@@ -21,6 +21,7 @@ import {
 import API_BASE_URL from "../../config";
 
 import Logo from "../UI/Images/medimartLogo.png";
+axios.defaults.withCredentials = true;
 
 export const PharmacistRegisterForm = () => {
   const toast = useToast();
@@ -107,7 +108,7 @@ export const PharmacistRegisterForm = () => {
     }
 
     try {
-      const response = await Axios.post(
+      const response = await axios.post(
         `${API_BASE_URL}/doc_register`,
         payload,
         { headers: { "Content-Type": "multipart/form-data" } }

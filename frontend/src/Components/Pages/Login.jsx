@@ -26,6 +26,7 @@ import {
 import Logo from "../UI/Images/medimartLogo.png";
 import "react-toastify/dist/ReactToastify.css";
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 export const Login = () => {
   const navigate = useNavigate();
@@ -63,34 +64,39 @@ export const Login = () => {
         { withCredentials: true }
       );
 
-      const { success, message, role } = data;
+      console.log("Login response:", data);
+      const { success, message, role, token } = data;
+
       if (success) {
-        handleSuccess(message);
+        handleSuccess(message || "Login successful");
+
         setTimeout(() => {
           if (role === "patient") navigate("/home");
-          else if (role === "pharmacist") navigate("/doctor-home");
+          else if (role === "pharmacist" || role === "doctor") navigate("/doctor-home");
           else if (role === "admin") navigate("/admin-home");
+          else navigate("/");
         }, 1000);
+        
       } else {
         handleError(message || "Login failed");
       }
+
+
     } catch (error) {
       console.error("Login error details:", error);
 
       if (error.response) {
-        // Server responded with a status outside 2xx
         handleError(
           `Error ${error.response.status}: ${error.response.data?.message || "Unauthorized"}`
         );
       } else if (error.request) {
-        // Request was made but no response
         handleError("No response from server. Please check backend.");
       } else {
-        // Something else went wrong
         handleError(`Unexpected error: ${error.message}`);
       }
     }
   };
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;

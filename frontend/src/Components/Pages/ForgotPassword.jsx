@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Flex, Input, Button, Heading, Text } from '@chakra-ui/react';
 import axios from 'axios';
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 function ForgotPassword() {
   const [email, setEmail] = useState('');

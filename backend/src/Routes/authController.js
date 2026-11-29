@@ -15,13 +15,17 @@ const { createSecretToken } = require("../Utilities/SecretToken");
 
 // ===== Helper: set cookie with correct options =====
 const setTokenCookie = (res, token) => {
-  res.cookie('token', token, {
+  console.log(process.env.NODE_ENV);
+  const isProduction = process.env.NODE_ENV === "production";
+
+  res.cookie("token", token, {
     httpOnly: true,
-    secure: true,         // HTTPS required
-    sameSite: 'none',     // cross-origin
-    maxAge: 24 * 60 * 60 * 1000 // 1 day
+    secure: isProduction,                      // only true on HTTPS
+    sameSite: isProduction ? "none" : "lax",   // none for cross-site, lax for localhost
+    maxAge: 24 * 60 * 60 * 1000
   });
 };
+
 
 // ====================== PATIENT REGISTER ======================
 module.exports.PatientRegister = async (req, res) => {
@@ -188,12 +192,13 @@ module.exports.currentUser = async (req, res) => {
 module.exports.Logout = (req, res) => {
   res.cookie('token', '', {
     httpOnly: true,
-    secure: true,
-    sameSite: 'none',
+    secure: process.env.NODE_ENV === "production", // true only in production
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     expires: new Date(0)
   });
   res.status(200).json({ message: 'User logged out successfully', success: true });
 };
+
 
 // ====================== CHANGE PASSWORD ======================
 module.exports.ChangePassword = async (req, res) => {

@@ -4,6 +4,7 @@ import { Button, ButtonGroup } from '@chakra-ui/react'
 import { Text } from '@chakra-ui/react'
 import axios from 'axios'; // Import axios for making HTTP requests
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 export function EditMedicine({ medicine, onUpdate }) {
   const [editedDetails, setEditedDetails] = useState(medicine.Details);

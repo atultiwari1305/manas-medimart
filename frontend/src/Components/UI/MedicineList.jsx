@@ -21,6 +21,7 @@ import Navigation from "../UI/Navigation";
 import '../UI/innerPages.css';
 import Sidebar from '../Pages/side';
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 
 export function MedicineList() {

@@ -5,6 +5,7 @@ import { AiOutlineCaretDown } from "react-icons/ai";
 import { useState, useEffect } from 'react';
 import axios from "axios";
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 function Sales({currentMonth}) {
     const [monthlyRevenueData, setMonthlyRevenueData] = useState([]);

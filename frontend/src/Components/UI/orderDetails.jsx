@@ -31,6 +31,7 @@ import { Buffer } from 'buffer';
 import Navigation from "../UI/Navigation";
 import '../UI/innerPages.css';
 import Sidebar from '../Pages/side';
+axios.defaults.withCredentials = true;
 
 const OrderDetailsPage = () => {
   const [orderDetailsArray, setOrderDetailsArray] = useState([]);

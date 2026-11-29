@@ -51,7 +51,10 @@ import {
     AlertIcon,
     AlertTitle,
     AlertDescription,
-  } from '@chakra-ui/react'
+  } from '@chakra-ui/react';
+
+axios.defaults.withCredentials = true;
+
 export const Cart = () => {
     const navigate = useNavigate();
     //const back =()=>  navigate(-1);

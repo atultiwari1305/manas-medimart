@@ -41,6 +41,7 @@ import { faCartShopping,
 import Shortcut from "../UI/Shortcut";
 import { ChatIcon, Icon, EmailIcon,PhoneIcon,BellIcon } from "@chakra-ui/icons";
 import RR from './RR'
+axios.defaults.withCredentials = true;
 
 
 

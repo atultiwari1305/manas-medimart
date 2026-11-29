@@ -4,6 +4,7 @@ import axios from "axios";
 import { Buffer } from 'buffer';
 import styled from 'styled-components'
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 function Orders({currentMonth}) {
     const [orders, setOrders] = useState([]);

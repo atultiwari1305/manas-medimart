@@ -1,6 +1,7 @@
 .env
 createAdmin.js
 createTestUser.js
+node_modules 13-13-20-975
 # Logs
 logs
 *.log

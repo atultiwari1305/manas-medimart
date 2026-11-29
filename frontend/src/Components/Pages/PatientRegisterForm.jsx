@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Axios from "axios";
+import axios from "axios";
 import API_BASE_URL from "../../config";
 
 import {
@@ -25,6 +25,7 @@ import {
 } from "@chakra-ui/react";
 
 import Logo from "../UI/Images/medimartLogo.png";
+axios.defaults.withCredentials = true;
 
 export const PatientRegisterForm = () => {
   const toast = useToast();
@@ -99,7 +100,7 @@ export const PatientRegisterForm = () => {
     }
 
     try {
-      const response = await Axios.post(
+      const response = await axios.post(
         `${API_BASE_URL}/patient/Patientregister`,
         formData
       );

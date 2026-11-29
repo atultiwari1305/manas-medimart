@@ -27,6 +27,8 @@ import {
   Box,
   Text,Button,Flex,useColorModeValue}
   from '@chakra-ui/react';
+axios.defaults.withCredentials = true;
+
 export default function Completion() {
   // Use the useParams hook to access the route parameters
   const { address,intentid } = useParams();

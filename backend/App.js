@@ -13,6 +13,7 @@ const fs = require("fs");
 // Load environment variables from backend/.env
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
+
 // Import Controllers (if directly used)
 const { patientRegister } = require("./src/Routes/userController");
 const { createPharmacistReq, searchMedicine } = require("./src/Routes/pharmacistController");

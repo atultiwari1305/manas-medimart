@@ -1,6 +1,6 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
-import Axios from 'axios';
+import axios from 'axios';
 import { Box , Flex,  Button, ButtonGroup } from "@chakra-ui/react"
 import { Route, Routes } from "react-router-dom";
 import { Login, Home} from "./Components/Pages";
@@ -28,7 +28,7 @@ import SalesReport  from './Components/Pages/SalesReport.jsx';
 import io from 'socket.io-client';
 import LandingPage from './Components/Pages/LandingPage.jsx';
 import API_BASE_URL from "./config.js";
-
+axios.defaults.withCredentials = true;
 
 const socket = io.connect(`${API_BASE_URL}`);
 

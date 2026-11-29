@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Badge, Box,IconButton, Popover, PopoverContent, PopoverTrigger, VStack } from '@chakra-ui/react';
 import { BellIcon, CloseIcon ,WarningIcon } from '@chakra-ui/icons'; 
 import { Text,Flex } from '@chakra-ui/react';
+axios.defaults.withCredentials = true;
 
 const Notifications = ({ notifications }) => {
   const [currentNotifications, setCurrentNotifications] = useState(notifications);

@@ -50,6 +50,7 @@ import {
 } from "@chakra-ui/react";
 
 import Shortcut from "../UI/Shortcut";
+axios.defaults.withCredentials = true;
 
 function DoctorHome() {
   const navigate = useNavigate();

@@ -159,17 +159,20 @@ Admin get all users on the platform function:
   
 2.Open 2 terminals  
   
-3.In the first terminal run the following commands:  
- `cd backend`  
- `npm install`  
- `cd src`  
- `nodemon app.js`  
+3. In the first terminal, install and start the backend from the project root:  
+```sh
+cd backend
+npm install
+npm start
+```
+The backend reads its MongoDB connection settings from `backend/.env`.
     
-4.In the second terminal run the following commands:  
-`cd frontend`  
-`npm install`  
-`cd src`  
-`npm start`
+4. In the second terminal, install and start the frontend from the project root:  
+```sh
+cd frontend
+npm install
+npm start
+```
     
 Your default browser should automatically open on the web application's address.
 

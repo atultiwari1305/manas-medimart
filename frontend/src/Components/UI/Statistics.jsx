@@ -8,6 +8,7 @@ import { AiFillDollarCircle } from "react-icons/ai";
 import { AiOutlineArrowUp } from "react-icons/ai";
 import { AiOutlineArrowDown } from "react-icons/ai";
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 const Statistic=({currentMonth})=>{
     const [orderStats, setOrderStats] = useState([{ totalOrders: 0, totalItems: 0, totalRevenue: 0 }]);

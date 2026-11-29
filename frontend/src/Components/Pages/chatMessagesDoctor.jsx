@@ -5,6 +5,7 @@ import "../../App.css";
 import { useParams } from "react-router-dom";
 import io from 'socket.io-client';
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 const socket = io.connect(`${API_BASE_URL}`);
 

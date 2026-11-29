@@ -7,6 +7,7 @@ import { AiOutlineShopping } from "react-icons/ai";
 import { AiOutlineTeam } from "react-icons/ai";
 import { AiFillCaretUp } from "react-icons/ai";
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 function Shopping({currentMonth}) {
   const [orderStats, setOrderStats] = useState({ creditOrders: 0, walletOrders: 0, cashOrders: 0 ,cancelledOrders:0});

@@ -4,6 +4,7 @@ import { Badge, Box,IconButton, Popover, PopoverContent, PopoverTrigger, VStack 
 import { BellIcon, CloseIcon ,WarningIcon } from '@chakra-ui/icons'; 
 import { Text,Flex } from '@chakra-ui/react';
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 const Notifications = ({ notifications }) => {
   const [currentNotifications, setCurrentNotifications] = useState(notifications);

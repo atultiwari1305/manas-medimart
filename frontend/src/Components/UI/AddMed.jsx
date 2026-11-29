@@ -15,6 +15,7 @@ import {
     AlertDescription,
   } from '@chakra-ui/react'
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 export const AddMedicine = () => {
   const [medicineData, setMedicineData] = useState({

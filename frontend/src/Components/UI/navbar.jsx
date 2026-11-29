@@ -6,7 +6,9 @@ import API_BASE_URL from "../../config";
 import './button.css'
 import { useNavigate } from 'react-router-dom';
 
-import '../UI/navbar.css'
+import '../UI/navbar.css';
+axios.defaults.withCredentials = true;
+
 export const Navbar=()=>{
     const [cart, setCart] = useState(null);
     

@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Box, Input, Button, FormControl, FormLabel, Heading, Text } from '@chakra-ui/react';
 import axios from 'axios';
 import API_BASE_URL from "../../config";
+axios.defaults.withCredentials = true;
 
 function OTP() {
   const [otp, setOTP] = useState('');
