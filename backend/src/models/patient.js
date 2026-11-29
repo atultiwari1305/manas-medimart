@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
-const bcrypt = require("bcryptjs");
 
 // Schema for medical documents
 const medicalDocumentSchema = new mongoose.Schema({
@@ -125,22 +124,6 @@ const patientSchema = new Schema({
     },
   ],
 }, { timestamps: true });
-
-// Hash password before save
-patientSchema.pre('save', function(next) {
-  const user = this;
-  if (!user.isModified('Password')) return next();
-
-  bcrypt.genSalt(10, (err, salt) => {
-    if (err) return next(err);
-
-    bcrypt.hash(user.Password, salt, (error, hash) => {
-      if (error) return next(error);
-      user.Password = hash;
-      next();
-    });
-  });
-});
 
 const Patient = mongoose.model('patients', patientSchema);
 module.exports = Patient;

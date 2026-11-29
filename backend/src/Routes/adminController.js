@@ -230,7 +230,7 @@ const filterMedicinesByMedicinalUse = async (req, res) => {
       Username: request.Username,
       Name: request.Name,
       Email: request.Email,
-      Password: request.Password, // will be hashed by pre-save middleware
+      Password: request.Password,
       DateOfBirth: request.DateOfBirth,
       hourly_rate: request.HourlyRate,
       affiliation: request.Affiliation,

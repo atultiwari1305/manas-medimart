@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
-const bcrypt = require("bcryptjs");
 
 const chatSchema = new mongoose.Schema({
   room: {
@@ -77,26 +76,5 @@ const pharmacistSchema = new Schema({
     
     
     }, { timestamps: true});
-    pharmacistSchema.pre('save', function(next) {
-      const user = this;
-      if (!user.isModified('Password')) {
-        return next();
-      }
-      bcrypt.genSalt(10, (err, salt) => {
-        if (err) {
-          return next(err);
-        }
-        bcrypt.hash(user.Password, salt, (error, hash) => {
-          if (error) {
-            return next(error);
-          }
-          console.log('HASH: ', hash);
-          user.Password = hash;
-          console.log('USER.PASSWORD: ', user.Password);
-          next();
-        });
-      });
-    });
-
 const Pharmacist = mongoose.model('Pharmacist', pharmacistSchema);
 module.exports = Pharmacist;
